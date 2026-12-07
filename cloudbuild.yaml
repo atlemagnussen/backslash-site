@@ -7,6 +7,15 @@ steps:
   dir: astro
   entrypoint: npm
   args: [ 'run', 'build' ]
+# the 3D showcase, into astro/dist/3d (served at /3d/)
+- name: node:24
+  dir: three
+  entrypoint: npm
+  args: [ 'ci' ]
+- name: node:24
+  dir: three
+  entrypoint: npm
+  args: [ 'run', 'build:site' ]
 - name: us-docker.pkg.dev/firebase-cli/us/firebase
   dir: astro
   args: [ 'deploy', '--project=backslash-project', '--only=hosting:prod' ]

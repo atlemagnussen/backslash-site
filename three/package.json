@@ -6,7 +6,8 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:site": "vite build --outDir ../astro/dist/3d --emptyOutDir"
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "^5.3.1",

@@ -7,7 +7,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && firebase deploy --only hosting:prod"
+    "deploy": "astro build && npm --prefix ../three run build:site && firebase deploy --only hosting:prod"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

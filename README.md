@@ -59,8 +59,10 @@ npm start        # dev server, reloads when content changes
 npm run build    # -> dist
 ```
 
-Keys: `j`/`k` or arrows or the wheel to move, `enter` or a click on the current card to open the post, `space` for autoplay, `g`/`G` first/last, `u`/`s` summon a UFO or a ship (they also come by on their own, unless the visitor prefers reduced motion). Deep link: `#linux/dms-niri`. Not deployed.
+Keys: `j`/`k` or arrows or the wheel to move, `enter` or a click on the current card to open the post, `space` for autoplay, `g`/`G` first/last, `u`/`s` summon a UFO or a ship (they also come by on their own, unless the visitor prefers reduced motion). Deep link: `#linux/dms-niri`.
+
+Deployed with the blog at `/3d/`: `npm run build:site` builds into `astro/dist/3d` (run it after `astro build`, which clears `dist`). In production, post links stay on the site; the dev server links to the live blog.
 
 ## Deploy
 
-Google Cloud Build (`cloudbuild.yaml`) builds `astro/` and deploys to Firebase Hosting (`backslash-project`) on every push to `master`. Manual deploy: `cd astro && npm run deploy`.
+Google Cloud Build (`cloudbuild.yaml`) builds `astro/`, then `three/` into `astro/dist/3d`, and deploys to Firebase Hosting (`backslash-project`) on every push to `master`. Manual deploy: `cd astro && npm run deploy`.

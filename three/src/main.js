@@ -9,7 +9,8 @@ import { createFlyers } from "./flyers.js"
 import { ash, FONT, CARD_W, CARD_H, cardTexture, labelTexture } from "./textures.js"
 import "./style.css"
 
-const BLOG = "https://blog.logout.work"
+// deployed under the blog at /3d/, so post links stay on the site; the dev server links to the live blog
+const BLOG = import.meta.env.DEV ? "https://blog.logout.work" : ""
 const postUrl = p => `${BLOG}/posts/${p.id}`
 
 // Timeline helix: post 0 (newest) at the top, each older post a step around and down.
