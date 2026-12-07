@@ -372,8 +372,15 @@ a:hover {
     color: var(--accent);
 }
 
-.theme {
+/* 3d link and theme picker: kept together on the right, wrap as one */
+.foot-right {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.theme {
     display: flex;
     gap: 6px;
     align-items: center;
