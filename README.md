@@ -10,6 +10,7 @@ content/          # site-agnostic markdown — the actual blog
   drafts/         # unpublished, not built
   pages/          # standalone pages (privacy policy)
 astro/            # site generator, reads ../content
+three/            # 3D showcase of the posts (three.js + Vite), reads ../content
 design/           # DESIGN.md (decisions) and the early prototype
 ```
 
@@ -46,6 +47,19 @@ npm run build    # -> dist
 ```
 
 After a change to the markdown config (`astro.config.mjs`), restart with `npm start -- --force`. Astro caches rendered markdown and does not see config changes.
+
+## Three
+
+A 3D showcase of the posts: every post is a terminal card on a timeline helix, newest at the top. A Vite plugin (`three/posts-plugin.js`) reads `../content/posts` and sends only metadata and a few code lines to the browser. Cards link to the live blog.
+
+```sh
+cd three
+npm install
+npm start        # dev server, reloads when content changes
+npm run build    # -> dist
+```
+
+Keys: `j`/`k` or arrows or the wheel to move, `enter` or a click on the current card to open the post, `space` for autoplay, `g`/`G` first/last, `u`/`s` summon a UFO or a ship (they also come by on their own, unless the visitor prefers reduced motion). Deep link: `#linux/dms-niri`. Not deployed.
 
 ## Deploy
 

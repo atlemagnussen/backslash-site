@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>backslash / 3d</title>
+    <meta name="description" content="The backslash blog, as a 3D timeline.">
+</head>
+<body>
+    <canvas id="scene"></canvas>
+
+    <header class="hud top">
+        <a class="logo" href="https://blog.logout.work"><span class="slash">\</span>backslash <span class="sub">/ 3d</span></a>
+        <span id="count"></span>
+    </header>
+
+    <footer class="hud bottom">
+        <div id="prompt"></div>
+        <nav id="cats" aria-label="Jump to category"></nav>
+        <div class="keys">
+            <button id="play" type="button">[ play ]</button>
+            <span><kbd>j</kbd>/<kbd>k</kbd> next/prev</span>
+            <span><kbd>enter</kbd> open</span>
+            <span><kbd>drag</kbd> look</span>
+            <span><kbd>u</kbd>/<kbd>s</kbd> summon</span>
+        </div>
+    </footer>
+
+    <div id="loading">loading posts<span class="cursor"></span></div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
