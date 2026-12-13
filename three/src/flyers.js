@@ -1,36 +1,22 @@
 // UFOs and small ships that fly through the scene now and then.
 // They pass through cards (the card wobbles), and some UFOs stop to beam up the current post.
 import * as THREE from "three"
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
 import { ash } from "./textures.js"
 
 const rand = (a, b) => a + Math.random() * (b - a)
-const glow = (color, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k) })
 const easeOut = x => 1 - (1 - x) ** 2
 const easeIn = x => x * x
 
-// shared geometry and materials; per-flyer materials are marked userData.own and disposed with the flyer
+// The hulls are modelled in Blender: three/blender/flyers.blend, built by models.py, exported by export.py.
+// Clones share the model's geometry and materials.
+const loader = new GLTFLoader()
+const [shipModel, ufoModel] = (await Promise.all(["ship", "ufo"].map(name => loader.loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`)))).map(gltf => gltf.scene)
+
+// shared geometry for the animated parts; per-flyer materials are marked userData.own and disposed with the flyer
 const geo = {
-    hull: new THREE.SphereGeometry(1, 32, 16),
-    dome: new THREE.SphereGeometry(0.45, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-    rim: new THREE.TorusGeometry(1, 0.05, 8, 48),
     bulb: new THREE.SphereGeometry(0.07, 8, 6),
     beam: new THREE.ConeGeometry(1.3, 3.2, 32, 1, true),
-    body: new THREE.CylinderGeometry(0.18, 0.28, 2, 12),
-    nose: new THREE.ConeGeometry(0.18, 0.7, 12),
-    canopy: new THREE.SphereGeometry(0.16, 12, 8),
-    wing: new THREE.BoxGeometry(2.2, 0.05, 0.7),
-    tip: new THREE.BoxGeometry(0.12, 0.08, 0.5),
-    fin: new THREE.BoxGeometry(0.05, 0.5, 0.5),
-    engine: new THREE.SphereGeometry(0.2, 12, 8),
-}
-const mat = {
-    metal: new THREE.MeshStandardMaterial({ color: "#a8adb4", metalness: 0.35, roughness: 0.35 }),
-    darkMetal: new THREE.MeshStandardMaterial({ color: "#5a5a5a", metalness: 0.4, roughness: 0.4 }),
-    hull: new THREE.MeshStandardMaterial({ color: "#c8c8c8", metalness: 0.6, roughness: 0.35 }),
-    dome: new THREE.MeshStandardMaterial({ color: ash.accent2, emissive: ash.accent2, emissiveIntensity: 0.7, transparent: true, opacity: 0.85, roughness: 0.1 }),
-    canopy: new THREE.MeshStandardMaterial({ color: "#6fa8c8", emissive: "#2a4a5a", metalness: 0.2, roughness: 0.05 }),
-    tip: glow(ash.accent, 2.5),
-    engine: glow("#ffb080", 3),
 }
 const BULB_COLORS = [ash.accent, ash.accent2, "#e8c070", "#80b0e0"].map(c => new THREE.Color(c))
 
@@ -70,13 +56,7 @@ function own(m) {
 }
 
 function makeUfo() {
-    const obj = new THREE.Group()
-    const hull = new THREE.Mesh(geo.hull, mat.metal)
-    hull.scale.set(1, 0.22, 1)
-    const dome = new THREE.Mesh(geo.dome, mat.dome)
-    dome.position.y = 0.12
-    const rim = new THREE.Mesh(geo.rim, mat.darkMetal)
-    rim.rotation.x = Math.PI / 2
+    const obj = ufoModel.clone()
     const ring = new THREE.Group()
     const bulbs = []
     for (let i = 0; i < 10; i++) {
@@ -90,36 +70,15 @@ function makeUfo() {
     const beam = new THREE.Mesh(geo.beam, own(beamMaterial()))
     beam.position.y = -1.6
     beam.visible = false
-    obj.add(hull, dome, rim, ring, beam)
+    obj.add(ring, beam)
     obj.scale.setScalar(0.7)
     return { obj, ring, bulbs, beam, exhaust: null }
 }
 
 function makeShip() {
-    const obj = new THREE.Group() // nose along +z, so lookAt() points it where it flies
-    const body = new THREE.Mesh(geo.body, mat.hull)
-    body.rotation.x = Math.PI / 2
-    const nose = new THREE.Mesh(geo.nose, mat.hull)
-    nose.rotation.x = Math.PI / 2
-    nose.position.z = 1.35
-    const canopy = new THREE.Mesh(geo.canopy, mat.canopy)
-    canopy.position.set(0, 0.17, 0.45)
-    canopy.scale.set(1, 0.7, 1.8)
-    const wing = new THREE.Mesh(geo.wing, mat.hull)
-    wing.position.z = -0.4
-    const tips = [-1, 1].map(s => {
-        const t = new THREE.Mesh(geo.tip, mat.tip)
-        t.position.set(s * 1.1, 0, -0.4)
-        return t
-    })
-    const fin = new THREE.Mesh(geo.fin, mat.hull)
-    fin.position.set(0, 0.3, -0.75)
-    const engine = new THREE.Mesh(geo.engine, mat.engine)
-    engine.position.z = -1.05
-    engine.scale.set(1, 1, 1.5)
-    obj.add(body, nose, canopy, wing, ...tips, fin, engine)
+    const obj = shipModel.clone() // nose along +z, so lookAt() points it where it flies
     obj.scale.setScalar(0.6)
-    return { obj, exhaust: engine }
+    return { obj, exhaust: obj.getObjectByName("Engine") }
 }
 
 /** A fading line behind a point, drawn additively so the tail melts into the background. */

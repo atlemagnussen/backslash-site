@@ -82,3 +82,8 @@ token.txt
 
 # Astro
 .astro/
+
+# Blender autosave backups (file.blend1, file.blend2, ...)
+*.blend[0-9]*
+# Local Blender MCP add-on metadata, per machine
+*.copilot/
